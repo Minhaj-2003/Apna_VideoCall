@@ -1,0 +1,294 @@
+.authPage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #070510;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 152, 57, 0.14), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.18), transparent 45%),
+    url("/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.authBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 5, 16, 0.72);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.authShell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  background: rgba(16, 13, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(20px);
+}
+
+.authFormPanel {
+  padding: 2.25rem 2.25rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.backLink:hover {
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brandBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff9839 0%, #d97500 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 152, 57, 0.3);
+}
+
+.brandName {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.formHeader {
+  margin-bottom: 1.5rem;
+}
+
+.formHeader h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.formHeader p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.92rem;
+}
+
+.tabSwitcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.45rem;
+}
+
+.tabBtn {
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tabBtn:hover {
+  color: #ffffff;
+}
+
+.tabBtnActive {
+  background: linear-gradient(135deg, #ff9839 0%, #d97500 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(217, 117, 0, 0.32);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.fieldGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.95rem;
+  color: rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.authInput {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.authInputWithToggle {
+  padding-right: 2.85rem;
+}
+
+.authInput::placeholder {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.authInput:focus {
+  border-color: #ff9839;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(255, 152, 57, 0.16);
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 8px;
+  transition: color 0.2s ease;
+}
+
+.passwordToggle:hover {
+  color: #ffffff;
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.submitBtn {
+  margin-top: 0.35rem;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff9839 0%, #d97500 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 0.92rem 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 10px 25px rgba(217, 117, 0, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(255, 152, 57, 0.48);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.switchHint {
+  margin-top: 1.35rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.switchHint button {
+  background: none;
+  border: none;
+  color: #ff9839;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 0.35rem;
+  padding: 0;
+}
+
+.switchHint button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .authFormPanel {
+    padding: 1.75rem 1.35rem 2rem;
+  }
+}
