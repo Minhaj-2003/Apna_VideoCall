@@ -16,7 +16,7 @@ import styles from '../styles/auth.module.css';
 export default function Authentication() {
     const location = useLocation();
     const initialFormState = location.state?.formState ?? 0;
-    const redirectTo = location.state?.redirectTo || "/home";
+    const redirectTo = location.state?.redirectTo || "/";
 
     const [username, setUsername] = React.useState("");
     const [password, setPassword] = React.useState("");

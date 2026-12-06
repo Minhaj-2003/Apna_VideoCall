@@ -283,13 +283,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 10px 25px rgba(217, 117, 0, 0.36);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .connectBtn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(255, 152, 57, 0.48);
 }
 
 /* Active Video Meeting Room */

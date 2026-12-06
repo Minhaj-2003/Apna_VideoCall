@@ -29,6 +29,25 @@ const peerConfigConnections = {
     ]
 };
 
+const RemoteVideo = React.memo(function RemoteVideo({ stream, socketId }) {
+    const videoElRef = useRef(null);
+
+    useEffect(() => {
+        if (videoElRef.current && stream && videoElRef.current.srcObject !== stream) {
+            videoElRef.current.srcObject = stream;
+        }
+    }, [stream]);
+
+    return (
+        <video
+            data-socket={socketId}
+            ref={videoElRef}
+            autoPlay
+            playsInline
+        />
+    );
+});
+
 export default function VideoMeetComponent() {
     var socketRef = useRef();
     let socketIdRef = useRef();
@@ -394,15 +413,7 @@ export default function VideoMeetComponent() {
         setScreen(!screen);
     };
 
-    let handleEndCall = () => {
-        try {
-            let tracks = localVideoref.current.srcObject.getTracks();
-            tracks.forEach(track => track.stop());
-        } catch { }
-        window.location.href = isLoggedIn ? "/home" : "/";
-    };
-
-    const handleLobbyBack = () => {
+    const stopLocalTracks = () => {
         try {
             if (localVideoref.current?.srcObject) {
                 localVideoref.current.srcObject.getTracks().forEach(track => track.stop());
@@ -411,6 +422,24 @@ export default function VideoMeetComponent() {
                 window.localStream.getTracks().forEach(track => track.stop());
             }
         } catch { }
+    };
+
+    const cleanupCallSession = () => {
+        stopLocalTracks();
+        try {
+            Object.values(connections).forEach(pc => pc?.close?.());
+            connections = {};
+            socketRef.current?.disconnect?.();
+        } catch { }
+    };
+
+    let handleEndCall = () => {
+        cleanupCallSession();
+        navigate(isLoggedIn ? "/home" : "/");
+    };
+
+    const handleLobbyBack = () => {
+        stopLocalTracks();
 
         if (isLoggedIn) {
             navigate("/home");
@@ -460,7 +489,7 @@ export default function VideoMeetComponent() {
                 <div className={styles.lobbyOverlay} />
 
                 <header className={styles.lobbyNav}>
-                    <Link to={isLoggedIn ? "/home" : "/"} className={styles.brandGroup}>
+                    <Link to="/" onClick={stopLocalTracks} className={styles.brandGroup}>
                         <span className={styles.brandIcon}>
                             <VideocamRoundedIcon fontSize="small" />
                         </span>
@@ -558,12 +587,12 @@ export default function VideoMeetComponent() {
     return (
         <div className={styles.meetVideoContainer}>
             <header className={styles.meetTopBar}>
-                <div className={styles.brandGroup}>
+                <Link to="/" onClick={cleanupCallSession} className={styles.brandGroup}>
                     <span className={styles.brandIcon}>
                         <VideocamRoundedIcon fontSize="small" />
                     </span>
                     <h2>Apna Video Call</h2>
-                </div>
+                </Link>
 
                 <div className={styles.roomChipRow} style={{ padding: '0.4rem 0.75rem' }}>
                     <span className={styles.roomChipText}>
@@ -594,16 +623,7 @@ export default function VideoMeetComponent() {
                     <div className={styles.conferenceView}>
                         {videos.map((v) => (
                             <div key={v.socketId} className={styles.remoteTile}>
-                                <video
-                                    data-socket={v.socketId}
-                                    ref={ref => {
-                                        if (ref && v.stream) {
-                                            ref.srcObject = v.stream;
-                                        }
-                                    }}
-                                    autoPlay
-                                    playsInline
-                                />
+                                <RemoteVideo stream={v.stream} socketId={v.socketId} />
                             </div>
                         ))}
                     </div>

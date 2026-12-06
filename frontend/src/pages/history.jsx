@@ -42,7 +42,7 @@ export default function History() {
             <div className={styles.historyOverlay} />
 
             <header className={styles.navBar}>
-                <Link to="/home" className={styles.brandGroup}>
+                <Link to="/" className={styles.brandGroup}>
                     <span className={styles.brandIcon}>
                         <VideocamRoundedIcon fontSize="small" />
                     </span>

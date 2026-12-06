@@ -140,7 +140,6 @@
 .tabBtnActive {
   background: linear-gradient(135deg, #ff9839 0%, #d97500 100%);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(217, 117, 0, 0.32);
 }
 
 .authForm {
@@ -250,13 +249,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 10px 25px rgba(217, 117, 0, 0.36);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(255, 152, 57, 0.48);
 }
 
 .submitBtn:disabled {

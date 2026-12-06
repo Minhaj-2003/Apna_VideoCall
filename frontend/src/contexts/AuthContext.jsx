@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
         }
     }
 
-    const handleLogin = async (username, password, redirectTo = "/home") => {
+    const handleLogin = async (username, password, redirectTo = "/") => {
         try {
             let request = await client.post("/login", {
                 username: username,
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
 
             if (request.status === httpStatus.OK) {
                 localStorage.setItem("token", request.data.token);
-                router(redirectTo || "/home")
+                router(redirectTo || "/")
             }
         } catch (err) {
             throw err;

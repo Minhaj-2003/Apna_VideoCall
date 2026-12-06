@@ -114,11 +114,10 @@
 .navPrimaryBtn {
   background: linear-gradient(135deg, #ff9839 0%, #d97500 100%);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(217, 117, 0, 0.35);
 }
 
 .navPrimaryBtn:hover {
-  box-shadow: 0 10px 26px rgba(255, 152, 57, 0.48);
+  background: linear-gradient(135deg, #ffa64d 0%, #e07b00 100%);
 }
 
 .landingMainContainer {
@@ -204,13 +203,11 @@
   text-decoration: none;
   font-size: 1.05rem;
   font-weight: 700;
-  box-shadow: 0 12px 28px rgba(217, 117, 0, 0.38);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .ctaPrimary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(255, 152, 57, 0.5);
 }
 
 .ctaSecondary {

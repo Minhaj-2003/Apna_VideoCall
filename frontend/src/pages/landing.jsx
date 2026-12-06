@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import "../App.css"
 import { Link, useNavigate } from 'react-router-dom'
 import VideocamRoundedIcon from '@mui/icons-material/VideocamRounded';
@@ -9,6 +9,7 @@ import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
 
 export default function LandingPage() {
     const router = useNavigate();
+    const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(localStorage.getItem("token")));
 
     const handleJoinAsGuest = () => {
         const guestCode = Math.random().toString(36).substring(2, 8);
@@ -19,6 +20,11 @@ export default function LandingPage() {
         } else {
             router("/auth", { state: { formState: 0, redirectTo: `/${guestCode}` } });
         }
+    };
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        setIsLoggedIn(false);
     };
 
     return (
@@ -41,20 +47,42 @@ export default function LandingPage() {
                     >
                         Join as Guest
                     </button>
-                    <button
-                        type="button"
-                        className="navBtn navOutlineBtn"
-                        onClick={() => router("/auth", { state: { formState: 1 } })}
-                    >
-                        Register
-                    </button>
-                    <button
-                        type="button"
-                        className="navBtn navPrimaryBtn"
-                        onClick={() => router("/auth", { state: { formState: 0 } })}
-                    >
-                        Login
-                    </button>
+
+                    {isLoggedIn ? (
+                        <>
+                            <button
+                                type="button"
+                                className="navBtn navOutlineBtn"
+                                onClick={() => router("/history")}
+                            >
+                                History
+                            </button>
+                            <button
+                                type="button"
+                                className="navBtn navPrimaryBtn"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <button
+                                type="button"
+                                className="navBtn navOutlineBtn"
+                                onClick={() => router("/auth", { state: { formState: 1 } })}
+                            >
+                                Register
+                            </button>
+                            <button
+                                type="button"
+                                className="navBtn navPrimaryBtn"
+                                onClick={() => router("/auth", { state: { formState: 0 } })}
+                            >
+                                Login
+                            </button>
+                        </>
+                    )}
                 </div>
             </nav>
 
@@ -75,7 +103,7 @@ export default function LandingPage() {
                     </p>
 
                     <div className="heroActions">
-                        <Link to="/auth" className="ctaPrimary">
+                        <Link to={isLoggedIn ? "/home" : "/auth"} className="ctaPrimary">
                             <span>Get Started</span>
                             <ArrowForwardRoundedIcon fontSize="small" />
                         </Link>
